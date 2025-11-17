@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анна & Егор — свадебное приглашение</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+body { margin:0; font-family:"Playfair Display", serif; background:#f9f5f1; color:#3a3a3a; }
+#fabric-video {
+    position: fixed; top:50%; left:50%; width:200%; height:200%;
+    transform: translate(-50%, -50%); object-fit: cover; z-index:-5; opacity:0.75;
+}
+.overlay { position:fixed; inset:0; background:rgba(255,255,255,0.4); backdrop-filter:blur(1.6px); z-index:-4; }
+.shine {
+    position:fixed; inset:0; pointer-events:none;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,0.23), transparent 60%),
+        linear-gradient(120deg, rgba(255,255,255,0.2), transparent 70%);
+    z-index:-3;
+}
+.container { max-width:900px; margin:0 auto; padding:120px 24px; text-align:center; position:relative; z-index:2; }
+
+.monogram {
+    font-family:"Parisienne", cursive;
+    font-size:165px; color:#7a5c48; letter-spacing:6px; opacity:0.95; margin-bottom:10px;
+}
+.divider { width:60%; height:2px; background:linear-gradient(90deg,transparent,#7a5c48,transparent); margin:24px auto; }
+.tagline { font-family:"Parisienne"; font-size:32px; color:#7a5c48; opacity:0.9; margin-bottom:26px; }
+.intro { font-size:22px; max-width:760px; margin:0 auto 40px; line-height:1.6; opacity:0.95; }
+.names { font-size:72px; font-weight:600; color:#4b3c35; margin-top:20px; }
+
+.section-title { font-size:40px; margin-top:70px; color:#7a5c48; font-weight:600; }
+
+.palette { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:30px; }
+.swatch-rect { width:130px; height:42px; border-radius:10px; border:2px solid #e0d6c8; }
+
+.gift-row { display:flex; justify-content:center; align-items:center; gap:12px; font-size:26px; margin-top:20px; color:#7a5c48; font-weight:600; }
+.gift-text { max-width:700px; margin:18px auto; font-size:19px; line-height:1.6; color:#4b4038; }
+
+#yandex-map { width:100%; height:400px; border-radius:20px; margin-top:30px; box-shadow:0 12px 35px rgba(0,0,0,0.12); }
+
+@media(max-width:650px){
+    .monogram{font-size:110px;}
+    .names{font-size:42px;}
+    .tagline{font-size:22px;}
+    .intro{font-size:18px;}
+    .section-title{font-size:30px;}
+    .swatch-rect{width:110px;height:38px;}
+    #yandex-map{height:300px;}
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline id="fabric-video">
+<source src="EaPsLAEAAAA.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+<div class="shine"></div>
+
+<div class="container">
+
+<div class="monogram">A & E</div>
+<div class="divider"></div>
+
+<div class="tagline">Наш нежный день, рождённый любовью</div>
+
+<div class="intro">
+Мы рады пригласить вас на нашу свадьбу — тёплое, искреннее и очень важное для нас событие.
+Мы будем счастливы разделить этот особенный день рядом с вами.
+</div>
+
+<div class="names">Анна & Егор</div>
+
+<div class="section-title">Программа дня</div>
+<div class="intro" style="font-size:20px;">
+Сбор гостей — 16:30<br>
+Торжественная церемония — 17:00<br>
+Банкет — 18:00
+</div>
+
+<div class="section-title">Дресс-код</div>
+
+<p style="text-align:center; font-size:22px; margin-top:10px; color:#7a5c48;">
+Стиль: classic
+</p>
+
+<p style="text-align:center; font-size:20px; margin-top:4px; color:#7a5c48;">
+Цветовая палитра
+</p>
+
+<div class="palette">
+    <div class="swatch-rect" style="background:#E7D7C3;"></div>
+    <div class="swatch-rect" style="background:#C8A98A;"></div>
+    <div class="swatch-rect" style="background:#5C3B2E;"></div>
+    <div class="swatch-rect" style="background:#7C9A71;"></div>
+    <div class="swatch-rect" style="background:#0F5132;"></div>
+    <div class="swatch-rect" style="background:#000000;"></div>
+</div>
+
+<div class="section-title">Подсказка</div>
+
+<div class="gift-row">
+Что подарить?
+<img src="gift.png" width="38">
+</div>
+
+<div class="gift-text">
+В качестве подарка будем рады вкладу в бюджет нашей семьи.
+Он поможет воплотить нашу мечту в реальность.
+</div>
+
+<div class="section-title">Как добраться</div>
+<div class="intro" style="font-size:20px;">
+Ресторан «Панорама»<br>Владимир, Большая Московская, 44Б
+</div>
+
+<div id="yandex-map"></div>
+
+</div>
+
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+<script>
+ymaps.ready(() => {
+    const map = new ymaps.Map("yandex-map", {
+        center: [56.129086, 40.406635],
+        zoom: 16
+    });
+    map.geoObjects.add(new ymaps.Placemark([56.129086, 40.406635]));
+});
+</script>
+
+</body>
+</html>
